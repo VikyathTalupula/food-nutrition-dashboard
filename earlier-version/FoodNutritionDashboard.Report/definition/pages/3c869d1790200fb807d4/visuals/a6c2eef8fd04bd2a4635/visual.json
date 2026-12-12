@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a6c2eef8fd04bd2a4635",
+  "position": {
+    "x": 640,
+    "y": 440,
+    "z": 6000,
+    "height": 260,
+    "width": 600,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "off_final"
+                    }
+                  },
+                  "Property": "pnns_groups_1"
+                }
+              },
+              "queryRef": "off_final.pnns_groups_1",
+              "nativeQueryRef": "pnns_groups_1",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "off_final"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "off_final.region",
+              "nativeQueryRef": "region"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "off_final"
+                    }
+                  },
+                  "Property": "Avg Sugar (g/100g)"
+                }
+              },
+              "queryRef": "off_final.Avg Sugar (g/100g)",
+              "nativeQueryRef": "Avg Sugar (g/100g)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average sugar by food group: India vs Other'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

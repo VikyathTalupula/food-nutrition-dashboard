@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "469afaa34f7ba626f09d",
+  "position": {
+    "x": 1020,
+    "y": 20,
+    "z": 4000,
+    "height": 100,
+    "width": 230,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "off_final"
+                    }
+                  },
+                  "Property": "% Healthy (A/B)"
+                }
+              },
+              "queryRef": "off_final.% Healthy (A/B)",
+              "nativeQueryRef": "% Healthy (A/B)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% Healthy (A/B)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

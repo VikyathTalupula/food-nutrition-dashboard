@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "8898c0b7d1f341a13ce2",
+  "position": {
+    "x": 520,
+    "y": 20,
+    "z": 2000,
+    "height": 100,
+    "width": 230,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "off_final"
+                    }
+                  },
+                  "Property": "Products With Additive Info"
+                }
+              },
+              "queryRef": "off_final.Products With Additive Info",
+              "nativeQueryRef": "Products With Additive Info"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products With Additive Info'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

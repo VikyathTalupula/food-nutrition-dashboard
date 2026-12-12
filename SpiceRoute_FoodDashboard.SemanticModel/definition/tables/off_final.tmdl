@@ -1,0 +1,293 @@
+table off_final
+	lineageTag: e6d037be-0f94-13ca-1751-cce755f342ab
+
+	measure 'Total Products' = COUNTROWS(off_final)
+		formatString: #,0
+		lineageTag: b0f79042-ac83-c64f-3ccc-42268c8ade26
+
+	measure 'Avg Sugar (g/100g)' = AVERAGE(off_final[Sugar (g/100g)])
+		formatString: 0.0
+		lineageTag: 0ea89b44-4c9e-abed-c70f-1a64c4c69666
+
+	measure 'Avg Fat (g/100g)' = AVERAGE(off_final[Fat (g/100g)])
+		formatString: 0.0
+		lineageTag: 017c2b62-31bc-2e18-a241-f838dabcbbff
+
+	measure 'Avg Salt (g/100g)' = AVERAGE(off_final[Salt (g/100g)])
+		formatString: 0.00
+		lineageTag: a3b1a375-622f-be1f-234e-ac6dba44f2d0
+
+	measure '% Healthy (A/B)' = DIVIDE(CALCULATE(COUNTROWS(off_final), off_final[Nutri-Score Grade] IN {"a","b"}), COUNTROWS(off_final))
+		formatString: 0.0%
+		lineageTag: d62ca203-f9d6-8e5f-9e13-1d1adde7d736
+
+	measure 'India Products' = CALCULATE(COUNTROWS(off_final), off_final[Region] = "India")
+		formatString: #,0
+		lineageTag: b5d046af-edb4-1e31-d7df-12bc4b279abb
+
+	measure 'Other Country Products' = CALCULATE(COUNTROWS(off_final), off_final[Region] = "Other")
+		formatString: #,0
+		lineageTag: df162192-aa6e-6569-f889-bd659e886bd5
+
+	measure 'Brand Products (20+)' = IF(COUNTROWS(off_final) >= 20, COUNTROWS(off_final))
+		formatString: #,0
+		lineageTag: ab7228c0-4e3f-b8eb-07e5-78493216ee04
+
+	measure '% Healthy (brands 20+)' = IF(COUNTROWS(off_final) >= 20, [% Healthy (A/B)])
+		formatString: 0.0%
+		lineageTag: 4335e0fe-d3b5-525f-19e0-05c3210795d5
+
+	measure 'Avg Sugar (brands 20+)' = IF(COUNTROWS(off_final) >= 20, [Avg Sugar (g/100g)])
+		formatString: 0.0
+		lineageTag: 58f2810d-96b4-576c-7a3d-6b3ea6326d8b
+
+	measure 'Ultra-Processed %' = DIVIDE(CALCULATE(COUNTROWS(off_final), off_final[NOVA Group] = 4), COUNT(off_final[NOVA Group]))
+		formatString: 0.0%
+		lineageTag: 3b258ab4-5291-1f18-7549-e1925594bdf5
+
+	measure 'Products With Additive Info' = COUNT(off_final[Additive Count])
+		formatString: #,0
+		lineageTag: 29c9731b-c7e0-007c-4be4-7ecce91a7ec1
+
+	measure 'Clean Products' = CALCULATE(COUNT(off_final[Additive Count]), off_final[Additive Count] = 0)
+		formatString: #,0
+		lineageTag: 76d3472c-e7f6-496d-a9cb-9ce16117a3ba
+
+	measure 'Clean Share %' = DIVIDE([Clean Products], [Products With Additive Info])
+		formatString: 0.0%
+		lineageTag: 02eda7df-12b0-4fc7-abf8-1267feacd564
+
+	measure 'Clean Share (brands 20+)' = IF([Products With Additive Info] >= 20, [Clean Share %])
+		formatString: 0.0%
+		lineageTag: ef3bae82-391c-d504-907b-2806e957e2bf
+
+	measure 'Avg Additives per Product' = AVERAGE(off_final[Additive Count])
+		formatString: 0.00
+		lineageTag: eab83906-6044-db44-e923-bcf775fcfd93
+
+	measure 'Tooltip Brand' = SELECTEDVALUE(off_final[Brand], "All brands")
+		lineageTag: d7c3091a-39d9-e6c9-5c6c-ac5bed23a85d
+
+	measure 'Tooltip Food Group' = SELECTEDVALUE(off_final[Food Sub-group], SELECTEDVALUE(off_final[Food Group], "All food groups"))
+		lineageTag: a437397d-f81d-5bdb-898b-93b36bac62a9
+
+	measure 'Takeaway Overview' = "Of " & FORMAT([Total Products], "#,0") & " products shown, " & FORMAT([% Healthy (A/B)], "0%") & " score A or B and " & FORMAT([Ultra-Processed %], "0%") & " are ultra-processed (NOVA 4)."
+		lineageTag: 9a6f86aa-88c9-536f-58c4-bf51675cc907
+
+	measure 'Takeaway Categories' = VAR t = TOPN(1, FILTER(VALUES(off_final[Food Group]), off_final[Food Group] <> "unknown" && NOT ISBLANK(off_final[Food Group])), [Avg Sugar (g/100g)]) RETURN "Highest average sugar: " & MAXX(t, off_final[Food Group]) & " at " & FORMAT(MAXX(t, [Avg Sugar (g/100g)]), "0.0") & " g per 100 g."
+		lineageTag: 149755a9-d9ee-2063-53bb-6dd27f68918b
+
+	measure 'Takeaway India vs Others' = "Healthy (A/B) products: India " & FORMAT(CALCULATE([% Healthy (A/B)], off_final[Region] = "India"), "0%") & " vs other countries " & FORMAT(CALCULATE([% Healthy (A/B)], off_final[Region] = "Other"), "0%") & ". Average sugar: India " & FORMAT(CALCULATE([Avg Sugar (g/100g)], off_final[Region] = "India"), "0.0") & " g vs " & FORMAT(CALCULATE([Avg Sugar (g/100g)], off_final[Region] = "Other"), "0.0") & " g per 100 g."
+		lineageTag: f95d2fc3-da93-e68a-dd05-f246d6b0c48e
+
+	measure 'Takeaway Brands' = VAR t = TOPN(1, VALUES(off_final[Brand]), [% Healthy (brands 20+)]) VAR v = MAXX(t, [% Healthy (brands 20+)]) RETURN IF(ISBLANK(v), "Not enough brands with 20+ products for this selection.", "Healthiest brand (20+ products): " & MAXX(t, off_final[Brand]) & ", with " & FORMAT(v, "0%") & " of products graded A or B.")
+		lineageTag: acbd7b39-109f-3f13-46d0-dc0ad8c33569
+
+	measure 'Takeaway Processing' = FORMAT([Ultra-Processed %], "0%") & " of products are ultra-processed (NOVA 4). India: " & FORMAT(CALCULATE([Ultra-Processed %], off_final[Region] = "India"), "0%") & " vs other countries: " & FORMAT(CALCULATE([Ultra-Processed %], off_final[Region] = "Other"), "0%") & "."
+		lineageTag: 74502179-9f6e-b19e-6a6b-6b3c16471459
+
+	measure 'Takeaway Clean Brands' = VAR t = TOPN(1, VALUES(off_final[Brand]), [Clean Share (brands 20+)]) VAR v = MAXX(t, [Clean Share (brands 20+)]) RETURN FORMAT([Clean Share %], "0%") & " of products with additive data have zero additives." & IF(ISBLANK(v), "", " Cleanest brand: " & MAXX(t, off_final[Brand]) & " (" & FORMAT(v, "0%") & ").")
+		lineageTag: c3c09378-9af8-9e0f-c6b2-5e9b4cded6d5
+
+	column Barcode
+		dataType: string
+		lineageTag: 12a1581c-a136-dd81-043a-b2a04fdb526e
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: e2fbec80-54e7-cb27-317a-a4fab286f466
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: f2cf8194-bef1-218d-35b6-0204cf999cd0
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Countries Sold'
+		dataType: string
+		lineageTag: 96e7b311-57d9-45e7-bfbc-73817182c416
+		summarizeBy: none
+		sourceColumn: Countries Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Food Group'
+		dataType: string
+		lineageTag: a7536e0b-1a01-a8fe-8767-24ee3c97a941
+		summarizeBy: none
+		sourceColumn: Food Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Food Sub-group'
+		dataType: string
+		lineageTag: f7f57850-e0eb-c175-4c31-1ae7f3619417
+		summarizeBy: none
+		sourceColumn: Food Sub-group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nutri-Score Grade'
+		dataType: string
+		lineageTag: 79a37d40-153b-ecb9-2dc0-b9ccd5afee1e
+		summarizeBy: none
+		sourceColumn: Nutri-Score Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOVA Group'
+		dataType: int64
+		lineageTag: 6dbe98f3-abf6-44b3-530f-8e469a364127
+		summarizeBy: none
+		sourceColumn: NOVA Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Energy (kcal/100g)'
+		dataType: double
+		lineageTag: 423ec9f3-cd95-0a8e-5225-66b056083fb5
+		summarizeBy: none
+		sourceColumn: Energy (kcal/100g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fat (g/100g)'
+		dataType: double
+		lineageTag: d1e52634-f6c4-a9ea-c6f4-0c454c92ba1e
+		summarizeBy: none
+		sourceColumn: Fat (g/100g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saturated Fat (g/100g)'
+		dataType: double
+		lineageTag: d4207a93-e6cc-f4c4-2f3a-26ad04dbe9bd
+		summarizeBy: none
+		sourceColumn: Saturated Fat (g/100g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sugar (g/100g)'
+		dataType: double
+		lineageTag: 7838ff57-81bd-d108-5f81-f7480aeffe42
+		summarizeBy: none
+		sourceColumn: Sugar (g/100g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salt (g/100g)'
+		dataType: double
+		lineageTag: be0565e5-5593-8e76-b188-10f75e8b912d
+		summarizeBy: none
+		sourceColumn: Salt (g/100g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Protein (g/100g)'
+		dataType: double
+		lineageTag: 76e24c33-5d64-d43d-3d4d-a81a1e8b270b
+		summarizeBy: none
+		sourceColumn: Protein (g/100g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additive Count'
+		dataType: int64
+		lineageTag: cb0361ae-d20b-d124-06d2-dce77fac4624
+		summarizeBy: none
+		sourceColumn: Additive Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additive Names'
+		dataType: string
+		lineageTag: f60e6369-7018-09eb-9549-7c151207261d
+		summarizeBy: none
+		sourceColumn: Additive Names
+
+		annotation SummarizationSetBy = Automatic
+
+	column Labels
+		dataType: string
+		lineageTag: c904dbf1-409a-d8ce-b077-7b85aef5d007
+		summarizeBy: none
+		sourceColumn: Labels
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 1b13950d-9934-fa58-a262-afcfb4121667
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Country'
+		dataType: string
+		lineageTag: 227950f8-3753-df1e-1118-d396bee7d24d
+		summarizeBy: none
+		sourceColumn: Main Country
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Food Group Hierarchy'
+		lineageTag: 2510c390-11c5-be70-4182-423e3a695e91
+
+		level 'Food Group'
+			lineageTag: 346b81a3-2e70-07ec-cadf-60252bb599f0
+			column: 'Food Group'
+
+		level 'Sub Group'
+			lineageTag: 490b2834-e657-37c1-fce9-5e468cc8b8bf
+			column: 'Food Sub-group'
+
+	partition off_final = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FilePath),
+				        [Delimiter = "#(tab)", Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted,
+				        {"code","product_name","brands","countries_en","pnns_groups_1","pnns_groups_2",
+				         "nutriscore_grade","nova_group","energy-kcal_100g","fat_100g","saturated-fat_100g",
+				         "sugars_100g","salt_100g","proteins_100g",
+				         "additives_n","additives_en","labels_en"}, MissingField.UseNull),
+				    Filtered = Table.SelectRows(Kept, each List.Contains({"a","b","c","d","e"},[nutriscore_grade])
+				        and [sugars_100g] <> null and [sugars_100g] <> "" and [fat_100g] <> null and [fat_100g] <> ""
+				        and [salt_100g] <> null and [salt_100g] <> ""),
+				    Typed = Table.TransformColumnTypes(Filtered, {{"nova_group", Int64.Type}, {"additives_n", Int64.Type},
+				        {"energy-kcal_100g", type number},{"fat_100g", type number},{"saturated-fat_100g", type number},
+				        {"sugars_100g", type number},{"salt_100g", type number},{"proteins_100g", type number}}, "en-US"),
+				    NoErrors = Table.RemoveRowsWithErrors(Typed),
+				    Buffered = Table.Buffer(NoErrors),
+				    IndiaRows = Table.SelectRows(Buffered, each List.Contains(Text.Split([countries_en] ?? "", ","), "India")),
+				    OtherRows = Table.SelectRows(Buffered, each not List.Contains(Text.Split([countries_en] ?? "", ","), "India")),
+				    OtherIdx = Table.AddIndexColumn(OtherRows, "idx", 0, 1, Int64.Type),
+				    OtherSample = Table.SelectRows(OtherIdx, each Number.Mod([idx], 30) = 0),
+				    OtherCut = Table.RemoveColumns(Table.FirstN(OtherSample, 38000), {"idx"}),
+				    Combined = Table.Combine({IndiaRows, OtherCut}),
+				    Region = Table.AddColumn(Combined, "region", each if List.Contains(Text.Split([countries_en] ?? "", ","), "India") then "India" else "Other", type text),
+				    MainCountry = Table.AddColumn(Region, "main_country", each Text.BeforeDelimiter([countries_en] ?? "", ","), type text),
+				    Cleaned = Table.SelectRows(MainCountry, each [sugars_100g] >= 0 and [sugars_100g] <= 100
+				        and [fat_100g] >= 0 and [fat_100g] <= 100 and [salt_100g] >= 0 and [salt_100g] <= 100
+				        and ([#"saturated-fat_100g"] ?? 0) <= 100 and ([proteins_100g] ?? 0) <= 100
+				        and ([#"energy-kcal_100g"] ?? 0) <= 900 and [brands] <> null and [brands] <> ""),
+				    Deduped = Table.Distinct(Cleaned, {"code"}),
+				    #"Renamed Columns" = Table.RenameColumns(Deduped,{{"additives_en", "Additive Names"}, {"additives_n", "Additive Count"}, {"code", "Barcode"}, {"brands", "Brand"}, {"countries_en", "Countries Sold"}, {"pnns_groups_2", "Food Sub-group"}, {"product_name", "Product Name"}, {"pnns_groups_1", "Food Group"}, {"proteins_100g", "Protein (g/100g)"}, {"salt_100g", "Salt (g/100g)"}, {"saturated-fat_100g", "Saturated Fat (g/100g)"}, {"energy-kcal_100g", "Energy (kcal/100g)"}, {"sugars_100g", "Sugar (g/100g)"}, {"fat_100g", "Fat (g/100g)"}, {"nova_group", "NOVA Group"}, {"nutriscore_grade", "Nutri-Score Grade"}, {"region", "Region"}, {"main_country", "Main Country"}, {"labels_en", "Labels"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

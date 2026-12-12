@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0f13e462d2f587a4f9ae",
+  "displayName": "Tooltip Brand",
+  "displayOption": "FitToPage",
+  "height": 200,
+  "width": 320,
+  "pageBinding": {
+    "name": "3ad819853fac35192a74",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "p1"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

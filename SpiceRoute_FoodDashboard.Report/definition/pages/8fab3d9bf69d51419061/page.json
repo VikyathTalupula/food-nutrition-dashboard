@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8fab3d9bf69d51419061",
+  "displayName": "Tooltip Food Group",
+  "displayOption": "FitToPage",
+  "height": 260,
+  "width": 380,
+  "pageBinding": {
+    "name": "9eb47f8cc402e2fa542f",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "p1"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

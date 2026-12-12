@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "3c869d1790200fb807d4",
+  "displayName": "India vs Others",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

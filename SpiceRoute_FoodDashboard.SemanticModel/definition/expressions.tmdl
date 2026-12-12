@@ -1,0 +1,7 @@
+expression FilePath = "C:\Users\hp\Downloads\en.openfoodfacts.org.products.csv\en.openfoodfacts.org.products.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0666f0ac-deed-38d4-cd90-84ade1739498
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
